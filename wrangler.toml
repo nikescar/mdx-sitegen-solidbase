@@ -1,0 +1,6 @@
+name = "mdx-sitegen-solidbase"
+pages_build_output_dir = ".solidbase/.output/public"
+compatibility_date = "2024-12-01"
+
+# account_id loaded from CLOUDFLARE_ACCOUNT_ID env var
+# project name loaded from _config.yml deployment.project

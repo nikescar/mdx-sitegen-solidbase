@@ -87,9 +87,11 @@ theme_config:
 # cloudflare pages deployment settings # https://dash.cloudflare.com/
 # 1. Create a Cloudflare Pages project(Computing > Pages > Direct Upload *pass submision by uploading the zip file provided on the page.)
 # 2. Generate a Cloudflare Pages token and save it as CLOUDFLARE_PAGES_TOKEN secret in your GitHub repository
+# 3. Add CLOUDFLARE_ACCOUNT_ID secret (find in Cloudflare dashboard URL or Account ID section)
 deployment: # https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/#generate-an-api-token
   provider: 'cloudflare-pages'
   project: 'mdx-sitegen-solidbase'
+  account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   cloudflare_pages_token: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
 
 

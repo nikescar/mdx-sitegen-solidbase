@@ -2,8 +2,25 @@ import { SolidBaseRoot } from '@kobalte/solidbase/client'
 import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
 import { ContentFilter, cleanUrl } from './components/ContentFilter'
+import { onMount } from 'solid-js'
+import './styles/vitepress.css'
+import './styles/vp-icons.css'
 
 export default function App() {
+  // VitePress theme toggle
+  onMount(() => {
+    const theme = localStorage.getItem('vitepress-theme-appearance') || 'auto'
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    if (!theme || theme === 'auto' ? prefersDark : theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    }
+
+    // Detect Mac OS for platform-specific styles
+    if (/Mac|iPhone|iPod|iPad/i.test(navigator.platform)) {
+      document.documentElement.classList.add('mac')
+    }
+  })
+
   // if url param _g is present, route to params value. ie) /?_g=/docs/getting-started it goto /docs/getting-started
   const urlParams = new URLSearchParams(window.location.search)
   if (urlParams.has('_g')) {
