@@ -5,6 +5,7 @@ import { ContentFilter, cleanUrl } from './components/ContentFilter'
 import { onMount } from 'solid-js'
 import './styles/vitepress.css'
 import './styles/vp-icons.css'
+import './styles/vitepress-dark-fix.css'
 
 export default function App() {
   // VitePress theme toggle - sync with SSR script

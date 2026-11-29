@@ -1,0 +1,10 @@
+/* Dark mode overrides for hardcoded VitePress light colors */
+.dark {
+  --docsearch-background-color: #1b1b1f;
+  --docsearch-sidepanel-white: #1b1b1f;
+  --docsearch-sidepanel-text-base: #ffffff;
+  --docsearch-sidepanel-primary-dark: #5c73e7;
+  --docsearch-sidepanel-accent-muted: #515c67;
+  --docsearch-sidepanel-thread-depth-banner-bg: #32363f;
+  --docsearch-sidepanel-thread-depth-banner-border: #3c3f44;
+}
