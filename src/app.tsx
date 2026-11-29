@@ -7,12 +7,18 @@ import './styles/vitepress.css'
 import './styles/vp-icons.css'
 
 export default function App() {
-  // VitePress theme toggle
+  // VitePress theme toggle - sync with SSR script
   onMount(() => {
     const theme = localStorage.getItem('vitepress-theme-appearance') || 'auto'
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    if (!theme || theme === 'auto' ? prefersDark : theme === 'dark') {
+    const isDark = !theme || theme === 'auto' ? prefersDark : theme === 'dark'
+
+    if (isDark) {
       document.documentElement.classList.add('dark')
+      document.documentElement.setAttribute('data-kb-theme', 'dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      document.documentElement.setAttribute('data-kb-theme', 'light')
     }
 
     // Detect Mac OS for platform-specific styles
